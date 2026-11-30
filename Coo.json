@@ -2883,10 +2883,10 @@
         {
             "kty": "oct",
             "kid": "W1tLiPMAWwSJA00lR4KS6w",
-            "k": "AAAAAAAAAAAAAAAAAAAAAA",
+            "k": "pAGGH7mdbkHJ2eMJypg3sw",
             "hex_kid": "5b5b4b88f3005b0489034d25478292eb",
-            "hex_k": "00000000000000000000000000000000",
-            "hex_pair": "5b5b4b88f3005b0489034d25478292eb:00000000000000000000000000000000"
+            "hex_k": "a401861fb99d6e41c9d9e309ca9837b3",
+            "hex_pair": "5b5b4b88f3005b0489034d25478292eb:a401861fb99d6e41c9d9e309ca9837b3"
         },
         {
             "kty": "oct",
@@ -73749,8 +73749,9 @@
             "kty": "oct",
             "kid": "_tyTnzxrUseC0gsKRZ1qxg",
             "k": "XAPfoot5DN2kaKAaHaeHPA",
-            "hex_pair": "fedc939f3c6b52c782d20b0a459d6ac6:5c03dfa28b790cdda468a01a1da7873c",
-            "hex_k": "5c03dfa28b790cdda468a01a1da7873c"
+            "hex_kid": "fedc939f3c6b52c782d20b0a459d6ac6",
+            "hex_k": "5c03dfa28b790cdda468a01a1da7873c",
+            "hex_pair": "fedc939f3c6b52c782d20b0a459d6ac6:5c03dfa28b790cdda468a01a1da7873c"
         },
         {
             "kty": "oct",
@@ -79490,6 +79491,18 @@
             "hex_kid2": "868d409d7fbb5be4954d9a982ae53431",
             "hex_k2": "40648bc4eae6b4e69fadf24ef30a6407",
             "hex_pair": "bc0bdf763e8a5817838e70c32210983e:d8aadc52b76f473e6449fdf7e1dca68b,868d409d7fbb5be4954d9a982ae53431:40648bc4eae6b4e69fadf24ef30a6407"
+        },
+        {
+            "kty": "oct",
+            "kid": "Xmgtp2QBUeWbR25adrK5bQ",
+            "k": "r6MtevQNMzFLrlV0kKl24g",
+            "hex_kid": "5e682da7640151e59b476e5a76b2b96d",
+            "hex_k": "afa32d7af40d33314bae557490a976e2",
+            "kid2": "CbIJxkRoWOKJjREbN_AWLw",
+            "K2": "fDlceRm-8TTrjn3VF5bEsQ",
+            "hex_kid2": "09b209c6446858e2898d111b37f0162f",
+            "hex_k2": "7c395c7919bef134eb8e7dd51796c4b1",
+            "hex_pair": "5e682da7640151e59b476e5a76b2b96d:afa32d7af40d33314bae557490a976e2,09b209c6446858e2898d111b37f0162f:7c395c7919bef134eb8e7dd51796c4b1"
         }
     ]
 }
