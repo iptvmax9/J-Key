@@ -81843,6 +81843,18 @@
             "hex_kid2": "f7a8a3728bc051678b21f0ec2d28f422",
             "hex_k2": "708ac643961d05bbcae864d030a48d1d",
             "hex_pair": "f8adb093e5ad527baea4563225bd7f15:52883a4bb447b736b62773db2c4dba11,f7a8a3728bc051678b21f0ec2d28f422:708ac643961d05bbcae864d030a48d1d"
+        },
+        {
+            "kty": "oct",
+            "kid": "jyFyLxgOWWKd6_kdQsYApA",
+            "k": "Zuow2tZxzql8RyZBre2Lbg",
+            "hex_kid": "8f21722f180e59629debf91d42c600a4",
+            "hex_k": "66ea30dad671cea97c472641aded8b6e",
+            "kid2": "Md3MCceUWgSzIo3rxR7lyQ",
+            "K2": "h-SjoBiUyFSkDMoEXRmFBw",
+            "hex_kid2": "31ddcc09c7945a04b3228debc51ee5c9",
+            "hex_k2": "87e4a3a01894c854a40cca045d198507",
+            "hex_pair": "8f21722f180e59629debf91d42c600a4:66ea30dad671cea97c472641aded8b6e,31ddcc09c7945a04b3228debc51ee5c9:87e4a3a01894c854a40cca045d198507"
         }
     ]
 }
