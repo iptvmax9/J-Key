@@ -81987,6 +81987,102 @@
             "hex_kid2": "fb6cf81a6e215dd181c52c4d35fc1b0e",
             "hex_k2": "ef075593eecaece23507b7eb81412ba3",
             "hex_pair": "d267a9fb15e851059df01219d213f1f9:c7e7a40c9434ca6f8741c2be67b1c2dc,fb6cf81a6e215dd181c52c4d35fc1b0e:ef075593eecaece23507b7eb81412ba3"
+        },
+        {
+            "kty": "oct",
+            "kid": "4INdLu6pXzGsS8SezAq0tA",
+            "k": "4-cQL6jFqsOzSxZ1Tkjq2w",
+            "hex_kid": "e0835d2eeea95f31ac4bc49ecc0ab4b4",
+            "hex_k": "e3e7102fa8c5aac3b34b16754e48eadb",
+            "kid2": "e0BxF0LPV025coocvGPqzA",
+            "K2": "Odf4HzqePG35mGhaY4d5cQ",
+            "hex_kid2": "7b40711742cf574db9728a1cbc63eacc",
+            "hex_k2": "39d7f81f3a9e3c6df998685a63877971",
+            "hex_pair": "e0835d2eeea95f31ac4bc49ecc0ab4b4:e3e7102fa8c5aac3b34b16754e48eadb,7b40711742cf574db9728a1cbc63eacc:39d7f81f3a9e3c6df998685a63877971"
+        },
+        {
+            "kty": "oct",
+            "kid": "RIjIWo8rV8-YAkCI00LwMw",
+            "k": "4U5dRsoufw-CGz8xDacqKA",
+            "hex_kid": "4488c85a8f2b57cf98024088d342f033",
+            "hex_k": "e14e5d46ca2e7f0f821b3f310da72a28",
+            "kid2": "BVvnwDF5UwqUV8NaQC-LNg",
+            "K2": "wKi2hpZ6_kIspDV73BeDdA",
+            "hex_kid2": "055be7c03179530a9457c35a402f8b36",
+            "hex_k2": "c0a8b686967afe422ca4357bdc178374",
+            "hex_pair": "4488c85a8f2b57cf98024088d342f033:e14e5d46ca2e7f0f821b3f310da72a28,055be7c03179530a9457c35a402f8b36:c0a8b686967afe422ca4357bdc178374"
+        },
+        {
+            "kty": "oct",
+            "kid": "KdST99X6Vh-yRLnto1vC1w",
+            "k": "3rizc1WHV_4Z6dgVeMT_yQ",
+            "hex_kid": "29d493f7d5fa561fb244b9eda35bc2d7",
+            "hex_k": "deb8b373558757fe19e9d81578c4ffc9",
+            "kid2": "G3rMC0AKV-yRcj5gPqxLDQ",
+            "K2": "LnDbolsdjojcNs2kyX1meQ",
+            "hex_kid2": "1b7acc0b400a57ec91723e603eac4b0d",
+            "hex_k2": "2e70dba25b1d8e88dc36cda4c97d6679",
+            "hex_pair": "29d493f7d5fa561fb244b9eda35bc2d7:deb8b373558757fe19e9d81578c4ffc9,1b7acc0b400a57ec91723e603eac4b0d:2e70dba25b1d8e88dc36cda4c97d6679"
+        },
+        {
+            "kty": "oct",
+            "kid": "GyCvV7mTVIuQx2zfGAJTVg",
+            "k": "MtMv6jIBlSIglYZPHnP5Bg",
+            "hex_kid": "1b20af57b993548b90c76cdf18025356",
+            "hex_k": "32d32fea320195222095864f1e73f906",
+            "kid2": "-O8QxGKBVIy0csVGhTTABw",
+            "K2": "XneqXl8uKqf0bTxWBjUmVA",
+            "hex_kid2": "f8ef10c46281548cb472c5468534c007",
+            "hex_k2": "5e77aa5e5f2e2aa7f46d3c5606352654",
+            "hex_pair": "1b20af57b993548b90c76cdf18025356:32d32fea320195222095864f1e73f906,f8ef10c46281548cb472c5468534c007:5e77aa5e5f2e2aa7f46d3c5606352654"
+        },
+        {
+            "kty": "oct",
+            "kid": "7U3JZGuiU1WnMGEqpZsNvA",
+            "k": "t_hO0y78CZmzgILagpIbgw",
+            "hex_kid": "ed4dc9646ba25355a730612aa59b0dbc",
+            "hex_k": "b7f84ed32efc0999b38082da82921b83",
+            "kid2": "eYbnSFFvUsKXRf3d2c74aw",
+            "K2": "g_OAEUylCEemnIGQTRcogg",
+            "hex_kid2": "7986e748516f52c29745fdddd9cef86b",
+            "hex_k2": "83f380114ca50847a69c81904d172882",
+            "hex_pair": "ed4dc9646ba25355a730612aa59b0dbc:b7f84ed32efc0999b38082da82921b83,7986e748516f52c29745fdddd9cef86b:83f380114ca50847a69c81904d172882"
+        },
+        {
+            "kty": "oct",
+            "kid": "pEW-2RYaUkqdFbR3SJQAyA",
+            "k": "2XxCQ2pqN3fOBQ_GPmqpTQ",
+            "hex_kid": "a445bed9161a524a9d15b477489400c8",
+            "hex_k": "d97c42436a6a3777ce050fc63e6aa94d",
+            "kid2": "GaAmNgB8VlyRUBuqIXT-yg",
+            "K2": "EwJSdIT2v74FBQ-7HvBDsA",
+            "hex_kid2": "19a02636007c565c91501baa2174feca",
+            "hex_k2": "1302527484f6bfbe05050fbb1ef043b0",
+            "hex_pair": "a445bed9161a524a9d15b477489400c8:d97c42436a6a3777ce050fc63e6aa94d,19a02636007c565c91501baa2174feca:1302527484f6bfbe05050fbb1ef043b0"
+        },
+        {
+            "kty": "oct",
+            "kid": "5VnqB9_7WCuBGnjEt9DWTw",
+            "k": "nvl3TuL3IfG8yJZSqhu22Q",
+            "hex_kid": "e559ea07dffb582b811a78c4b7d0d64f",
+            "hex_k": "9ef9774ee2f721f1bcc89652aa1bb6d9",
+            "kid2": "F75OoqRsW9SMIx4Eq5XNsg",
+            "K2": "xq98Wv4HeL9Q-n3p1KqXlQ",
+            "hex_kid2": "17be4ea2a46c5bd48c231e04ab95cdb2",
+            "hex_k2": "c6af7c5afe0778bf50fa7de9d4aa9795",
+            "hex_pair": "e559ea07dffb582b811a78c4b7d0d64f:9ef9774ee2f721f1bcc89652aa1bb6d9,17be4ea2a46c5bd48c231e04ab95cdb2:c6af7c5afe0778bf50fa7de9d4aa9795"
+        },
+        {
+            "kty": "oct",
+            "kid": "2nWzNrYEUbqKkyeIrwgKlQ",
+            "k": "EyQfbsVybopwI8RBB_m2Mw",
+            "hex_kid": "da75b336b60451ba8a932788af080a95",
+            "hex_k": "13241f6ec5726e8a7023c44107f9b633",
+            "kid2": "17b-1ICAXYyYEt0o4OWx6Q",
+            "K2": "bWGm92NR0gxC_Pcx2xQGLQ",
+            "hex_kid2": "d7b6fed480805d8c9812dd28e0e5b1e9",
+            "hex_k2": "6d61a6f76351d20c42fcf731db14062d",
+            "hex_pair": "da75b336b60451ba8a932788af080a95:13241f6ec5726e8a7023c44107f9b633,d7b6fed480805d8c9812dd28e0e5b1e9:6d61a6f76351d20c42fcf731db14062d"
         }
     ]
 }
