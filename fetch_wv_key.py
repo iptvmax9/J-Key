@@ -4,6 +4,7 @@ import os
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -39,10 +40,29 @@ def hex_to_b64u(hex_str: str) -> str:
     return b64u_from_bytes(bytes.fromhex(clean))
 
 
-def http_get_json(url: str, timeout: int = 12, headers: dict | None = None):
+def should_retry_error(err: Exception) -> bool:
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in (403, 408, 429, 500, 502, 503, 504, 508)
+    msg = str(err).lower()
+    return any(
+        tok in msg
+        for tok in (
+            "111",
+            "connection refused",
+            "508",
+            "loop detected",
+            "403",
+            "timed out",
+            "temporarily unavailable",
+            "reset by peer",
+        )
+    )
+
+
+def http_get_json(url: str, timeout: int = 15, headers: dict | None = None, retries: int = 3):
     hdrs = headers if headers is not None else UA
     last_err = None
-    for attempt in range(2):
+    for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers=hdrs)
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -51,9 +71,45 @@ def http_get_json(url: str, timeout: int = 12, headers: dict | None = None):
                     return json.loads(raw)
         except Exception as e:
             last_err = e
-        if attempt == 0:
-            time.sleep(0.15)
+            if attempt < retries - 1 and should_retry_error(e):
+                time.sleep(0.5 * (attempt + 1))
+                continue
+            break
     raise RuntimeError(f"JSON fetch failed for {url}: {last_err}")
+
+
+def post_wv_license(
+    wv_url: str,
+    challenge: bytes,
+    timeout: int = 15,
+    retries: int = 3,
+) -> dict:
+    last_err = None
+    form_body = urllib.parse.urlencode(
+        {"challenge_b64": b64u_from_bytes(challenge)}
+    ).encode("utf-8")
+
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(
+                wv_url,
+                data=form_body,
+                headers={"Content-Type": "application/x-www-form-urlencoded", **UA},
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                res = json.loads(r.read().decode("utf-8", errors="ignore"))
+            http_code = int(res.get("http_code") or 0)
+            if http_code in (403, 429, 500, 502, 503, 504, 508) and attempt < retries - 1:
+                time.sleep(0.5 * (attempt + 1))
+                continue
+            return res
+        except Exception as e:
+            last_err = e
+            if attempt < retries - 1 and should_retry_error(e):
+                time.sleep(0.5 * (attempt + 1))
+                continue
+            break
+    raise RuntimeError(f"wv.php request failed: {last_err}")
 
 
 def load_existing_coo(out_file: str) -> list[dict]:
@@ -69,25 +125,27 @@ def load_existing_coo(out_file: str) -> list[dict]:
     return []
 
 
-def collect_existing_kids(existing_keys: list[dict]) -> set[str]:
-    known: set[str] = set()
-    for item in existing_keys:
-        for field in ("kid", "hex_kid", "kid2", "hex_kid2"):
-            val = item.get(field)
-            if isinstance(val, str) and val.strip():
-                known.add(val.strip().lower())
-    return known
-
-
-def build_key_entry(selected_pairs: list[tuple[str, str]]) -> dict:
+def build_key_entry(
+    cid: str,
+    selected_pairs: list[tuple[str, str]],
+    channel_name: str = "",
+) -> dict:
     first_kid, first_k = selected_pairs[0]
     entry: dict = {
-        "kty": "oct",
-        "kid": hex_to_b64u(first_kid),
-        "k": hex_to_b64u(first_k),
-        "hex_kid": first_kid,
-        "hex_k": first_k,
+        "channel_id": str(cid),
     }
+    if channel_name:
+        entry["channel_name"] = channel_name
+
+    entry.update(
+        {
+            "kty": "oct",
+            "kid": hex_to_b64u(first_kid),
+            "k": hex_to_b64u(first_k),
+            "hex_kid": first_kid,
+            "hex_k": first_k,
+        }
+    )
 
     for idx, (kid_h, k_h) in enumerate(selected_pairs[1:], start=2):
         k_field = "K2" if idx == 2 else f"k{idx}"
@@ -105,10 +163,10 @@ def fetch_channel_matched_pairs(
     aa_base: str,
     wv_base: str,
     cdm: Cdm,
-    timeout: int = 12,
+    timeout: int = 15,
 ) -> tuple[list[tuple[str, str]], str | None]:
     aa_url = f"{aa_base}?id={urllib.parse.quote(cid)}"
-    aa_data = http_get_json(aa_url, timeout=timeout, headers=BROWSER_UA)
+    aa_data = http_get_json(aa_url, timeout=timeout, headers=BROWSER_UA, retries=3)
 
     mpd = aa_data.get("mpd") or {}
     mpd_key_url = (mpd.get("key") or "").strip()
@@ -121,7 +179,7 @@ def fetch_channel_matched_pairs(
             mpd_kids.append(mkl)
 
     if not mpd_key_url or not wv_pssh_b64:
-        return [], f"mpd.key किंवा pssh_b64 मिळाला नाही ({aa_data.get('pssh_error')})"
+        return [], f"mpd.key किंवा pssh_b64 मिळाला नाही ({aa_data.get('pssh_error') or 'empty'})"
 
     with CDM_LOCK:
         session_id = cdm.open()
@@ -132,21 +190,13 @@ def fetch_channel_matched_pairs(
             f"{wv_base}?id={urllib.parse.quote(cid)}"
             f"&u={b64u_from_bytes(mpd_key_url.encode('utf-8'))}&keep_token=1"
         )
-        form_body = urllib.parse.urlencode(
-            {"challenge_b64": b64u_from_bytes(challenge)}
-        ).encode("utf-8")
-        req = urllib.request.Request(
-            req_url,
-            data=form_body,
-            headers={"Content-Type": "application/x-www-form-urlencoded", **UA},
-        )
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            res = json.loads(r.read().decode("utf-8", errors="ignore"))
+        res = post_wv_license(req_url, challenge, timeout=timeout, retries=3)
 
         http_code = int(res.get("http_code") or 0)
         resp_b64 = res.get("resp_b64") or ""
         if http_code != 200 or not resp_b64:
-            return [], f"wv.php http_code={http_code}"
+            snip = (res.get("resp_text_snip") or "").strip().replace("\n", " ")[:80]
+            return [], f"wv.php http_code={http_code} {snip}".strip()
 
         key_map: dict[str, str] = {}
         ordered_kids: list[str] = []
@@ -169,14 +219,21 @@ def fetch_channel_matched_pairs(
 
 
 def upsert_key_entry(keys_list: list[dict], new_entry: dict) -> None:
+    target_cid = str(new_entry.get("channel_id") or "").strip()
     target_kid = new_entry.get("kid")
     target_hex_kid = new_entry.get("hex_kid")
+
     for i, existing in enumerate(keys_list):
+        existing_cid = str(existing.get("channel_id") or "").strip()
+        if target_cid and existing_cid == target_cid:
+            keys_list[i] = new_entry
+            return
         if (target_kid and existing.get("kid") == target_kid) or (
             target_hex_kid and existing.get("hex_kid") == target_hex_kid
         ):
             keys_list[i] = new_entry
             return
+
     keys_list.append(new_entry)
 
 
@@ -184,45 +241,27 @@ def process_one_channel(
     idx: int,
     total: int,
     cid: str,
+    channel_name: str,
     aa_base: str,
     wv_base: str,
     cdm: Cdm,
     keys_list: list[dict],
-    existing_kids: set[str],
     delay: float,
     timeout: int,
 ) -> None:
     try:
-        selected, reason = fetch_channel_matched_pairs(cid, aa_base, wv_base, cdm, timeout=timeout)
+        selected, reason = fetch_channel_matched_pairs(
+            cid, aa_base, wv_base, cdm, timeout=timeout
+        )
         if not selected:
             msg = f"Skip ({reason})" if reason else "Skip (no matched CONTENT keys)"
             log(f"[{idx}/{total}] {cid} -> {msg}")
-        elif len(selected) == 1:
-            only_kid_hex, _ = selected[0]
-            only_kid_b64 = hex_to_b64u(only_kid_hex)
-            with STATE_LOCK:
-                already_known = (
-                    only_kid_b64.lower() in existing_kids
-                    or only_kid_hex.lower() in existing_kids
-                )
-                if already_known:
-                    entry_obj = build_key_entry(selected)
-                    upsert_key_entry(keys_list, entry_obj)
-                    log(f"[{idx}/{total}] {cid} -> 1 KID found (exists in Coo.json, updated)")
-                else:
-                    log(f"[{idx}/{total}] {cid} -> 1 KID found ({only_kid_hex}), not in Coo.json -> Skipped")
         else:
-            entry_obj = build_key_entry(selected)
+            entry_obj = build_key_entry(cid, selected, channel_name=channel_name)
             with STATE_LOCK:
                 upsert_key_entry(keys_list, entry_obj)
-                existing_kids.add(entry_obj["kid"].lower())
-                existing_kids.add(entry_obj["hex_kid"].lower())
-                if "kid2" in entry_obj:
-                    existing_kids.add(entry_obj["kid2"].lower())
-                if "hex_kid2" in entry_obj:
-                    existing_kids.add(entry_obj["hex_kid2"].lower())
             log(
-                f"[{idx}/{total}] {cid} -> {len(selected)} KIDs matched -> "
+                f"[{idx}/{total}] {cid} -> {len(selected)} KIDs saved -> "
                 f"Coo.json updated ({entry_obj['hex_pair']})"
             )
     except Exception as e:
@@ -242,36 +281,41 @@ def main() -> int:
     wvd_path = os.environ.get("WVD_PATH", "device.wvd").strip()
     out_file = os.environ.get("OUT_FILE", "Coo.json").strip()
     limit = int(os.environ.get("CHANNEL_LIMIT", "0") or "0")
-    delay = float(os.environ.get("REQUEST_DELAY", "0") or "0")
-    workers = max(1, int(os.environ.get("WORKERS", "24") or "24"))
-    timeout = max(3, int(os.environ.get("HTTP_TIMEOUT", "12") or "12"))
+    delay = float(os.environ.get("REQUEST_DELAY", "0.15") or "0.15")
+    workers = max(1, int(os.environ.get("WORKERS", "6") or "6"))
+    timeout = max(5, int(os.environ.get("HTTP_TIMEOUT", "15") or "15"))
 
     if not os.path.isfile(wvd_path):
         log(f"Error: {wvd_path} फाइल सापडली नाही.")
         return 1
 
-    channels_data = http_get_json(jiodata_url, timeout=timeout, headers=BROWSER_UA)
+    channels_data = http_get_json(jiodata_url, timeout=timeout, headers=BROWSER_UA, retries=3)
     if not isinstance(channels_data, list):
         log("Error: jiodata.json लिस्ट स्वरूपात नाही.")
         return 1
 
     seen_ids: set[str] = set()
-    channel_ids: list[str] = []
+    channels_to_run: list[tuple[str, str]] = []
     for entry in channels_data:
         if isinstance(entry, dict) and entry.get("channel_id") is not None:
             cid = str(entry["channel_id"]).strip()
             if cid and cid not in seen_ids:
                 seen_ids.add(cid)
-                channel_ids.append(cid)
+                cname = str(
+                    entry.get("channel_name")
+                    or entry.get("name")
+                    or entry.get("title")
+                    or ""
+                ).strip()
+                channels_to_run.append((cid, cname))
 
     if limit > 0:
-        channel_ids = channel_ids[:limit]
+        channels_to_run = channels_to_run[:limit]
 
-    total = len(channel_ids)
-    log(f"एकूण चॅनेल्स: {total} | Workers: {workers}")
+    total = len(channels_to_run)
+    log(f"एकूण चॅनेल्स: {total} | Workers: {workers} | Delay: {delay}s")
 
     existing_keys = load_existing_coo(out_file)
-    existing_kids = collect_existing_kids(existing_keys)
     keys_list: list[dict] = list(existing_keys)
 
     device = Device.load(wvd_path)
@@ -284,21 +328,21 @@ def main() -> int:
                 idx,
                 total,
                 cid,
+                cname,
                 aa_base,
                 wv_base,
                 cdm,
                 keys_list,
-                existing_kids,
                 delay,
                 timeout,
             )
-            for idx, cid in enumerate(channel_ids, start=1)
+            for idx, (cid, cname) in enumerate(channels_to_run, start=1)
         ]
         for fut in as_completed(futures):
             fut.result()
 
     with open(out_file, "w", encoding="utf-8") as f:
-        json.dump({"keys": keys_list}, f, indent=4)
+        json.dump({"keys": keys_list}, f, indent=4, ensure_ascii=False)
 
     elapsed = time.time() - start_ts
     log(f"\nपूर्ण झाले! ({elapsed:.1f}s) {out_file} मध्ये एकूण {len(keys_list)} entries सेव्ह केल्या आहेत.")
