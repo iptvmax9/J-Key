@@ -1,4 +1,3 @@
-import argparse
 import base64
 import json
 import os
@@ -113,8 +112,8 @@ def post_wv_license(
     raise RuntimeError(f"wv.php request failed: {last_err}")
 
 
-def load_existing_coo(out_file: str, ignore_existing: bool = False) -> list[dict]:
-    if ignore_existing or not os.path.isfile(out_file):
+def load_existing_coo(out_file: str) -> list[dict]:
+    if not os.path.isfile(out_file):
         return []
     try:
         with open(out_file, "r", encoding="utf-8") as f:
@@ -238,19 +237,6 @@ def upsert_key_entry(keys_list: list[dict], new_entry: dict) -> None:
     keys_list.append(new_entry)
 
 
-def parse_ids_arg(raw_ids: str | None) -> list[str]:
-    if not raw_ids:
-        return []
-    result: list[str] = []
-    seen: set[str] = set()
-    for part in raw_ids.replace("\n", ",").split(","):
-        cid = part.strip()
-        if cid and cid not in seen:
-            seen.add(cid)
-            result.append(cid)
-    return result
-
-
 def process_one_channel(
     idx: int,
     total: int,
@@ -260,7 +246,6 @@ def process_one_channel(
     wv_base: str,
     cdm: Cdm,
     keys_list: list[dict],
-    fetched_entries: list[dict],
     delay: float,
     timeout: int,
 ) -> None:
@@ -275,10 +260,9 @@ def process_one_channel(
             entry_obj = build_key_entry(cid, selected, channel_name=channel_name)
             with STATE_LOCK:
                 upsert_key_entry(keys_list, entry_obj)
-                fetched_entries.append(entry_obj)
             log(
-                f"[{idx}/{total}] {cid} -> {len(selected)} KIDs fetched & updated -> "
-                f"{entry_obj['hex_pair']}"
+                f"[{idx}/{total}] {cid} -> {len(selected)} KIDs saved -> "
+                f"Coo.json updated ({entry_obj['hex_pair']})"
             )
     except Exception as e:
         log(f"[{idx}/{total}] {cid} -> Error: {e}")
@@ -287,34 +271,8 @@ def process_one_channel(
         time.sleep(delay)
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Fetch Widevine keys directly and update Coo.json."
-    )
-    parser.add_argument(
-        "-i",
-        "--ids",
-        default=os.environ.get("CHANNEL_IDS", ""),
-        help="Comma-separated channel IDs (e.g. 143,144,165)",
-    )
-    parser.add_argument(
-        "--fresh",
-        action="store_true",
-        default=os.environ.get("FRESH_RUN", "").strip() in ("1", "true", "yes"),
-        help="Ignore existing Coo.json contents before writing updated keys",
-    )
-    parser.add_argument(
-        "--no-save",
-        action="store_true",
-        help="Do not write OUT_FILE",
-    )
-    return parser.parse_args()
-
-
 def main() -> int:
-    args = parse_args()
     start_ts = time.time()
-
     jiodata_url = os.environ.get(
         "JIODATA_URL", "https://mitthu786.github.io/tvepg/jiotv/jiodata.json"
     ).strip()
@@ -331,67 +289,39 @@ def main() -> int:
         log(f"Error: {wvd_path} फाइल सापडली नाही.")
         return 1
 
-    requested_ids = parse_ids_arg(args.ids)
-    name_lookup: dict[str, str] = {}
-    channels_to_run: list[tuple[str, str]] = []
-
-    if requested_ids:
-        try:
-            channels_data = http_get_json(jiodata_url, timeout=timeout, headers=BROWSER_UA, retries=2)
-            if isinstance(channels_data, list):
-                for entry in channels_data:
-                    if isinstance(entry, dict) and entry.get("channel_id") is not None:
-                        cid_key = str(entry["channel_id"]).strip()
-                        cname = str(
-                            entry.get("channel_name")
-                            or entry.get("name")
-                            or entry.get("title")
-                            or ""
-                        ).strip()
-                        if cid_key and cname and cid_key not in name_lookup:
-                            name_lookup[cid_key] = cname
-        except Exception:
-            pass
-
-        channels_to_run = [(cid, name_lookup.get(cid, "")) for cid in requested_ids]
-    else:
-        channels_data = http_get_json(jiodata_url, timeout=timeout, headers=BROWSER_UA, retries=3)
-        if not isinstance(channels_data, list):
-            log("Error: jiodata.json लिस्ट स्वरूपात नाही.")
-            return 1
-
-        seen_ids: set[str] = set()
-        for entry in channels_data:
-            if isinstance(entry, dict) and entry.get("channel_id") is not None:
-                cid = str(entry["channel_id"]).strip()
-                if cid and cid not in seen_ids:
-                    seen_ids.add(cid)
-                    cname = str(
-                        entry.get("channel_name")
-                        or entry.get("name")
-                        or entry.get("title")
-                        or ""
-                    ).strip()
-                    channels_to_run.append((cid, cname))
-
-        if limit > 0:
-            channels_to_run = channels_to_run[:limit]
-
-    total = len(channels_to_run)
-    if total == 0:
-        log("प्रोसेस करण्यासाठी कोणतेही channel IDs नाहीत.")
+    channels_data = http_get_json(jiodata_url, timeout=timeout, headers=BROWSER_UA, retries=3)
+    if not isinstance(channels_data, list):
+        log("Error: jiodata.json लिस्ट स्वरूपात नाही.")
         return 1
 
-    effective_workers = min(workers, total)
-    log(f"एकूण चॅनेल्स: {total} | Workers: {effective_workers} | Delay: {delay}s")
+    seen_ids: set[str] = set()
+    channels_to_run: list[tuple[str, str]] = []
+    for entry in channels_data:
+        if isinstance(entry, dict) and entry.get("channel_id") is not None:
+            cid = str(entry["channel_id"]).strip()
+            if cid and cid not in seen_ids:
+                seen_ids.add(cid)
+                cname = str(
+                    entry.get("channel_name")
+                    or entry.get("name")
+                    or entry.get("title")
+                    or ""
+                ).strip()
+                channels_to_run.append((cid, cname))
 
-    keys_list: list[dict] = load_existing_coo(out_file, ignore_existing=args.fresh)
-    fetched_entries: list[dict] = []
+    if limit > 0:
+        channels_to_run = channels_to_run[:limit]
+
+    total = len(channels_to_run)
+    log(f"एकूण चॅनेल्स: {total} | Workers: {workers} | Delay: {delay}s")
+
+    existing_keys = load_existing_coo(out_file)
+    keys_list: list[dict] = list(existing_keys)
 
     device = Device.load(wvd_path)
     cdm = Cdm.from_device(device)
 
-    with ThreadPoolExecutor(max_workers=effective_workers) as executor:
+    with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = [
             executor.submit(
                 process_one_channel,
@@ -403,7 +333,6 @@ def main() -> int:
                 wv_base,
                 cdm,
                 keys_list,
-                fetched_entries,
                 delay,
                 timeout,
             )
@@ -412,21 +341,11 @@ def main() -> int:
         for fut in as_completed(futures):
             fut.result()
 
-    if not args.no_save:
-        with open(out_file, "w", encoding="utf-8") as f:
-            json.dump({"keys": keys_list}, f, indent=4, ensure_ascii=False)
-
-    if requested_ids:
-        log("\n--- मिळालेल्या Keys ---")
-        print(json.dumps({"keys": fetched_entries}, indent=4, ensure_ascii=False), flush=True)
+    with open(out_file, "w", encoding="utf-8") as f:
+        json.dump({"keys": keys_list}, f, indent=4, ensure_ascii=False)
 
     elapsed = time.time() - start_ts
-    saved_msg = (
-        f"{out_file} मध्ये एकूण {len(keys_list)} entries अपडेट केल्या आहेत."
-        if not args.no_save
-        else "(--no-save मुळे फाईल सेव्ह केलेली नाही)"
-    )
-    log(f"\nपूर्ण झाले! ({elapsed:.1f}s) {saved_msg}")
+    log(f"\nपूर्ण झाले! ({elapsed:.1f}s) {out_file} मध्ये एकूण {len(keys_list)} entries सेव्ह केल्या आहेत.")
     return 0
 
 
