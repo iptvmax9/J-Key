@@ -10887,6 +10887,34 @@
             "hex_kid": "fd50df2004a55da2b2d5de4d1cd2e914",
             "hex_k": "c43e1c876272c5179151579ebb677faf",
             "hex_pair": "fd50df2004a55da2b2d5de4d1cd2e914:c43e1c876272c5179151579ebb677faf"
+        },
+        {
+            "channel_id": "628",
+            "channel_name": "Zee Tamil",
+            "kty": "oct",
+            "kid": "ElKkDUrAWR28-e9N5s7svg",
+            "k": "vn7jPvUUL1VHWre7CrQH7w",
+            "hex_kid": "1252a40d4ac0591dbcf9ef4de6ceecbe",
+            "hex_k": "be7ee33ef5142f55475ab7bb0ab407ef",
+            "kid2": "u7kD5s1FVpqm3YfV5s9Mug",
+            "K2": "a-RU-H334r308uZaOt3Cwg",
+            "hex_kid2": "bbb903e6cd45569aa6dd87d5e6cf4cba",
+            "hex_k2": "6be454f87df7e2bdf4f2e65a3addc2c2",
+            "hex_pair": "1252a40d4ac0591dbcf9ef4de6ceecbe:be7ee33ef5142f55475ab7bb0ab407ef,bbb903e6cd45569aa6dd87d5e6cf4cba:6be454f87df7e2bdf4f2e65a3addc2c2"
+        },
+        {
+            "channel_id": "1360",
+            "channel_name": "Zee Marathi HD",
+            "kty": "oct",
+            "kid": "i0zxxzJaWBquC__hpqA46A",
+            "k": "EsT40GcQrGNeoJxlINR6Hw",
+            "hex_kid": "8b4cf1c7325a581aae0bffe1a6a038e8",
+            "hex_k": "12c4f8d06710ac635ea09c6520d47a1f",
+            "kid2": "on6KCjcPXgGGo0VvFXKkeQ",
+            "K2": "OShrtZUzRHdv6CnqB0MVaQ",
+            "hex_kid2": "a27e8a0a370f5e0186a3456f1572a479",
+            "hex_k2": "39286bb5953344776fe829ea07431569",
+            "hex_pair": "8b4cf1c7325a581aae0bffe1a6a038e8:12c4f8d06710ac635ea09c6520d47a1f,a27e8a0a370f5e0186a3456f1572a479:39286bb5953344776fe829ea07431569"
         }
     ]
 }
