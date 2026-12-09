@@ -78,6 +78,14 @@ def http_get_json(url: str, timeout: int = 15, headers: dict | None = None, retr
     raise RuntimeError(f"JSON fetch failed for {url}: {last_err}")
 
 
+def resolve_ch_file(wvd_path: str) -> str:
+    explicit = os.environ.get("CH_FILE", "").strip()
+    if explicit:
+        return explicit
+    wvd_dir = os.path.dirname(os.path.abspath(wvd_path))
+    return os.path.join(wvd_dir, "ch.json")
+
+
 def load_channels_from_file(ch_file: str) -> list[dict]:
     if not os.path.isfile(ch_file):
         raise FileNotFoundError(f"{ch_file} फाइल सापडली नाही.")
@@ -283,7 +291,6 @@ def process_one_channel(
 
 def main() -> int:
     start_ts = time.time()
-    ch_file = os.environ.get("CH_FILE", "ch.json").strip()
     aa_base = os.environ.get("AA_BASE", "https://iptvmax.site/Premium/jio/aa.php").strip()
     wv_base = os.environ.get("WV_BASE", "https://iptvmax.site/Premium/jio/wv.php").strip()
     wvd_path = os.environ.get("WVD_PATH", "device.wvd").strip()
@@ -297,6 +304,8 @@ def main() -> int:
     if not os.path.isfile(wvd_path):
         log(f"Error: {wvd_path} फाइल सापडली नाही.")
         return 1
+
+    ch_file = resolve_ch_file(wvd_path)
 
     try:
         channels_data = load_channels_from_file(ch_file)
@@ -330,7 +339,7 @@ def main() -> int:
         channels_to_run = channels_to_run[:limit]
 
     total = len(channels_to_run)
-    log(f"स्रोत फाइल: {ch_file} | एकूण चॅनेल्स: {total} | Workers: {workers} | Delay: {delay}s")
+    log(f"ch.json पाथ: {ch_file} | एकूण चॅनेल्स: {total} | Workers: {workers} | Delay: {delay}s")
 
     existing_keys = load_existing_coo(out_file)
     keys_list: list[dict] = list(existing_keys)
@@ -368,4 +377,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-    
