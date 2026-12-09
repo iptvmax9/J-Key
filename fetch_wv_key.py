@@ -78,6 +78,16 @@ def http_get_json(url: str, timeout: int = 15, headers: dict | None = None, retr
     raise RuntimeError(f"JSON fetch failed for {url}: {last_err}")
 
 
+def load_channels_from_file(ch_file: str) -> list[dict]:
+    if not os.path.isfile(ch_file):
+        raise FileNotFoundError(f"{ch_file} फाइल सापडली नाही.")
+    with open(ch_file, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, list):
+        raise ValueError(f"{ch_file} JSON list स्वरूपात नाही.")
+    return data
+
+
 def post_wv_license(
     wv_url: str,
     challenge: bytes,
@@ -273,13 +283,12 @@ def process_one_channel(
 
 def main() -> int:
     start_ts = time.time()
-    jiodata_url = os.environ.get(
-        "JIODATA_URL", "https://mitthu786.github.io/tvepg/jiotv/jiodata.json"
-    ).strip()
+    ch_file = os.environ.get("CH_FILE", "ch.json").strip()
     aa_base = os.environ.get("AA_BASE", "https://iptvmax.site/Premium/jio/aa.php").strip()
     wv_base = os.environ.get("WV_BASE", "https://iptvmax.site/Premium/jio/wv.php").strip()
     wvd_path = os.environ.get("WVD_PATH", "device.wvd").strip()
     out_file = os.environ.get("OUT_FILE", "Coo.json").strip()
+    channel_ids_raw = os.environ.get("CHANNEL_IDS", "").strip()
     limit = int(os.environ.get("CHANNEL_LIMIT", "0") or "0")
     delay = float(os.environ.get("REQUEST_DELAY", "0.15") or "0.15")
     workers = max(1, int(os.environ.get("WORKERS", "6") or "6"))
@@ -289,31 +298,39 @@ def main() -> int:
         log(f"Error: {wvd_path} फाइल सापडली नाही.")
         return 1
 
-    channels_data = http_get_json(jiodata_url, timeout=timeout, headers=BROWSER_UA, retries=3)
-    if not isinstance(channels_data, list):
-        log("Error: jiodata.json लिस्ट स्वरूपात नाही.")
+    try:
+        channels_data = load_channels_from_file(ch_file)
+    except Exception as e:
+        log(f"Error: {e}")
         return 1
+
+    allowed_ids = {
+        x.strip() for x in channel_ids_raw.split(",") if x.strip()
+    }
 
     seen_ids: set[str] = set()
     channels_to_run: list[tuple[str, str]] = []
     for entry in channels_data:
         if isinstance(entry, dict) and entry.get("channel_id") is not None:
             cid = str(entry["channel_id"]).strip()
-            if cid and cid not in seen_ids:
-                seen_ids.add(cid)
-                cname = str(
-                    entry.get("channel_name")
-                    or entry.get("name")
-                    or entry.get("title")
-                    or ""
-                ).strip()
-                channels_to_run.append((cid, cname))
+            if not cid or cid in seen_ids:
+                continue
+            if allowed_ids and cid not in allowed_ids:
+                continue
+            seen_ids.add(cid)
+            cname = str(
+                entry.get("channel_name")
+                or entry.get("name")
+                or entry.get("title")
+                or ""
+            ).strip()
+            channels_to_run.append((cid, cname))
 
     if limit > 0:
         channels_to_run = channels_to_run[:limit]
 
     total = len(channels_to_run)
-    log(f"एकूण चॅनेल्स: {total} | Workers: {workers} | Delay: {delay}s")
+    log(f"स्रोत फाइल: {ch_file} | एकूण चॅनेल्स: {total} | Workers: {workers} | Delay: {delay}s")
 
     existing_keys = load_existing_coo(out_file)
     keys_list: list[dict] = list(existing_keys)
@@ -351,3 +368,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+    
