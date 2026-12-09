@@ -113,8 +113,8 @@ def post_wv_license(
     raise RuntimeError(f"wv.php request failed: {last_err}")
 
 
-def load_existing_coo(out_file: str) -> list[dict]:
-    if not os.path.isfile(out_file):
+def load_existing_coo(out_file: str, ignore_existing: bool = False) -> list[dict]:
+    if ignore_existing or not os.path.isfile(out_file):
         return []
     try:
         with open(out_file, "r", encoding="utf-8") as f:
@@ -277,8 +277,8 @@ def process_one_channel(
                 upsert_key_entry(keys_list, entry_obj)
                 fetched_entries.append(entry_obj)
             log(
-                f"[{idx}/{total}] {cid} -> {len(selected)} KIDs saved -> "
-                f"Coo.json updated ({entry_obj['hex_pair']})"
+                f"[{idx}/{total}] {cid} -> {len(selected)} KIDs fetched & updated -> "
+                f"{entry_obj['hex_pair']}"
             )
     except Exception as e:
         log(f"[{idx}/{total}] {cid} -> Error: {e}")
@@ -289,7 +289,7 @@ def process_one_channel(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Extract Widevine keys for all channels or specific channel IDs."
+        description="Fetch Widevine keys directly and update Coo.json."
     )
     parser.add_argument(
         "-i",
@@ -298,9 +298,15 @@ def parse_args() -> argparse.Namespace:
         help="Comma-separated channel IDs (e.g. 143,144,165)",
     )
     parser.add_argument(
+        "--fresh",
+        action="store_true",
+        default=os.environ.get("FRESH_RUN", "").strip() in ("1", "true", "yes"),
+        help="Ignore existing Coo.json contents before writing updated keys",
+    )
+    parser.add_argument(
         "--no-save",
         action="store_true",
-        help="Do not write/update OUT_FILE (useful when inspecting specific IDs)",
+        help="Do not write OUT_FILE",
     )
     return parser.parse_args()
 
@@ -330,7 +336,6 @@ def main() -> int:
     channels_to_run: list[tuple[str, str]] = []
 
     if requested_ids:
-        # चॅनलचे नाव मिळवण्यासाठी jiodata.json मधून मॅपिंग घ्यायचा प्रयत्न (आले नाही तरी ID चालेल)
         try:
             channels_data = http_get_json(jiodata_url, timeout=timeout, headers=BROWSER_UA, retries=2)
             if isinstance(channels_data, list):
@@ -380,8 +385,7 @@ def main() -> int:
     effective_workers = min(workers, total)
     log(f"एकूण चॅनेल्स: {total} | Workers: {effective_workers} | Delay: {delay}s")
 
-    existing_keys = load_existing_coo(out_file)
-    keys_list: list[dict] = list(existing_keys)
+    keys_list: list[dict] = load_existing_coo(out_file, ignore_existing=args.fresh)
     fetched_entries: list[dict] = []
 
     device = Device.load(wvd_path)
@@ -413,15 +417,18 @@ def main() -> int:
             json.dump({"keys": keys_list}, f, indent=4, ensure_ascii=False)
 
     if requested_ids:
-        log("\n--- निवडलेल्या IDs च्या Keys ---")
+        log("\n--- मिळालेल्या Keys ---")
         print(json.dumps({"keys": fetched_entries}, indent=4, ensure_ascii=False), flush=True)
 
     elapsed = time.time() - start_ts
-    saved_msg = f"{out_file} मध्ये एकूण {len(keys_list)} entries सेव्ह केल्या आहेत." if not args.no_save else "(--no-save मुळे फाईल लिहिलेली नाही)"
+    saved_msg = (
+        f"{out_file} मध्ये एकूण {len(keys_list)} entries अपडेट केल्या आहेत."
+        if not args.no_save
+        else "(--no-save मुळे फाईल सेव्ह केलेली नाही)"
+    )
     log(f"\nपूर्ण झाले! ({elapsed:.1f}s) {saved_msg}")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
-            
