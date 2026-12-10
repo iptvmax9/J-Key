@@ -1516,15 +1516,11 @@
             "channel_id": "665",
             "channel_name": "HM TV",
             "kty": "oct",
-            "kid": "tqxJIhYCXJisZqPfVx8Png",
-            "k": "bG6vonEkEtXoK7Y0Vtk08A",
-            "hex_kid": "b6ac492216025c98ac66a3df571f0f9e",
-            "hex_k": "6c6eafa2712412d5e82bb63456d934f0",
-            "kid2": "b7TE5QFeWuSTWUXoVQxZyw",
-            "K2": "_i0ArksNcA6HIyrsWZYCbg",
-            "hex_kid2": "6fb4c4e5015e5ae4935945e8550c59cb",
-            "hex_k2": "fe2d00ae4b0d700e87232aec5996026e",
-            "hex_pair": "b6ac492216025c98ac66a3df571f0f9e:6c6eafa2712412d5e82bb63456d934f0,6fb4c4e5015e5ae4935945e8550c59cb:fe2d00ae4b0d700e87232aec5996026e"
+            "kid": "b7TE5QFeWuSTWUXoVQxZyw",
+            "k": "_i0ArksNcA6HIyrsWZYCbg",
+            "hex_kid": "6fb4c4e5015e5ae4935945e8550c59cb",
+            "hex_k": "fe2d00ae4b0d700e87232aec5996026e",
+            "hex_pair": "6fb4c4e5015e5ae4935945e8550c59cb:fe2d00ae4b0d700e87232aec5996026e"
         },
         {
             "channel_id": "666",
