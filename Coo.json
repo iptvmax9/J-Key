@@ -11527,6 +11527,62 @@
             "hex_kid2": "24c8d71167a45619a2f8a3a8026dad2a",
             "hex_k2": "e5fd4b2b3d25ba760167e3b13fc86640",
             "hex_pair": "1cbfa13f6c3e569c9b7d36a24f7f1340:d5de7b46f42ee0c83783672234f6268f,24c8d71167a45619a2f8a3a8026dad2a:e5fd4b2b3d25ba760167e3b13fc86640"
+        },
+        {
+            "channel_id": "461",
+            "channel_name": "Star Sports Select 2 HD",
+            "kty": "oct",
+            "kid": "G7x5xzwzXdm-H9q6Jjys-A",
+            "k": "iJUsg0v5Ld_R89QCEr9C4A",
+            "hex_kid": "1bbc79c73c335dd9be1fdaba263cacf8",
+            "hex_k": "88952c834bf92ddfd1f3d40212bf42e0",
+            "kid2": "MWqFDfPSVfW1B3Stm9hm1Q",
+            "K2": "Xu7PbgT5w13WQ0E6XMKAOg",
+            "hex_kid2": "316a850df3d255f5b50774ad9bd866d5",
+            "hex_k2": "5eeecf6e04f9c35dd643413a5cc2803a",
+            "hex_pair": "1bbc79c73c335dd9be1fdaba263cacf8:88952c834bf92ddfd1f3d40212bf42e0,316a850df3d255f5b50774ad9bd866d5:5eeecf6e04f9c35dd643413a5cc2803a"
+        },
+        {
+            "channel_id": "1358",
+            "channel_name": "Zee Talkies HD",
+            "kty": "oct",
+            "kid": "lfNmpFfZUUS3mmg-TjjHdw",
+            "k": "OF5Utmo90k6jPZ4eI4GNfA",
+            "hex_kid": "95f366a457d95144b79a683e4e38c777",
+            "hex_k": "385e54b66a3dd24ea33d9e1e23818d7c",
+            "kid2": "gPZ5cFL9WLiYBirg0yEfgA",
+            "K2": "IAIbT48lOVRAmVJi734v5w",
+            "hex_kid2": "80f6797052fd58b898062ae0d3211f80",
+            "hex_k2": "20021b4f8f25395440995262ef7e2fe7",
+            "hex_pair": "95f366a457d95144b79a683e4e38c777:385e54b66a3dd24ea33d9e1e23818d7c,80f6797052fd58b898062ae0d3211f80:20021b4f8f25395440995262ef7e2fe7"
+        },
+        {
+            "channel_id": "2852",
+            "channel_name": "Star Sports 2 Telugu",
+            "kty": "oct",
+            "kid": "gIxrdj8rWMSQEbNzsyNQrQ",
+            "k": "E1Jykq4t8H93xLHpKQHCxg",
+            "hex_kid": "808c6b763f2b58c49011b373b32350ad",
+            "hex_k": "13527292ae2df07f77c4b1e92901c2c6",
+            "kid2": "JS6JUADkXd2A8tDSxHvL4g",
+            "K2": "q6Nr_o2PxXjWZ0h_tL8kSQ",
+            "hex_kid2": "252e895000e45ddd80f2d0d2c47bcbe2",
+            "hex_k2": "aba36bfe8d8fc578d667487fb4bf2449",
+            "hex_pair": "808c6b763f2b58c49011b373b32350ad:13527292ae2df07f77c4b1e92901c2c6,252e895000e45ddd80f2d0d2c47bcbe2:aba36bfe8d8fc578d667487fb4bf2449"
+        },
+        {
+            "channel_id": "2853",
+            "channel_name": "Star Sports 2 Tamil",
+            "kty": "oct",
+            "kid": "rEKnc_cMULeoQXBWHgRyLw",
+            "k": "lZ6J5QVwn7zgHnWBvVyJDA",
+            "hex_kid": "ac42a773f70c50b7a84170561e04722f",
+            "hex_k": "959e89e505709fbce01e7581bd5c890c",
+            "kid2": "KzNLt78iVZycMbX7xsdNJg",
+            "K2": "onrc_Cq8mTz4FFLMOdguBA",
+            "hex_kid2": "2b334bb7bf22559c9c31b5fbc6c74d26",
+            "hex_k2": "a27adcfc2abc993cf81452cc39d82e04",
+            "hex_pair": "ac42a773f70c50b7a84170561e04722f:959e89e505709fbce01e7581bd5c890c,2b334bb7bf22559c9c31b5fbc6c74d26:a27adcfc2abc993cf81452cc39d82e04"
         }
     ]
 }
