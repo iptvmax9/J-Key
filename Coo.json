@@ -10426,11 +10426,15 @@
             "channel_id": "1140",
             "channel_name": "Suvarna Plus",
             "kty": "oct",
-            "kid": "CuQDO_XLV9Klte9yxdqw6g",
-            "k": "c3bfMv-yYgRHQyCKoyJPEA",
-            "hex_kid": "0ae4033bf5cb57d2a5b5ef72c5dab0ea",
-            "hex_k": "7376df32ffb262044743208aa3224f10",
-            "hex_pair": "0ae4033bf5cb57d2a5b5ef72c5dab0ea:7376df32ffb262044743208aa3224f10"
+            "kid": "_v4TAIC2VxGWukYSCfGvrw",
+            "k": "SAVLh2JNp5ukCGQvjGResQ",
+            "hex_kid": "fefe130080b6571196ba461209f1afaf",
+            "hex_k": "48054b87624da79ba408642f8c645eb1",
+            "kid2": "u9BjSWqTWr2Dodqwqcvl_A",
+            "K2": "Zjwc_1n8iXHk55nxhs0qCg",
+            "hex_kid2": "bbd063496a935abd83a1dab0a9cbe5fc",
+            "hex_k2": "663c1cff59fc8971e4e799f186cd2a0a",
+            "hex_pair": "fefe130080b6571196ba461209f1afaf:48054b87624da79ba408642f8c645eb1,bbd063496a935abd83a1dab0a9cbe5fc:663c1cff59fc8971e4e799f186cd2a0a"
         },
         {
             "channel_id": "1139",
