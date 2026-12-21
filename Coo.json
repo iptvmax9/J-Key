@@ -12979,6 +12979,20 @@
             "hex_kid2": "44dd1816bcb2519e945a5d2bc88db680",
             "hex_k2": "9be00f6cff17d5d4bb6a979d1bac35f3",
             "hex_pair": "898c7ba9316a5014a2fa7346763d0628:49e1ec314be646289c4d689b2038d090,44dd1816bcb2519e945a5d2bc88db680:9be00f6cff17d5d4bb6a979d1bac35f3"
+        },
+        {
+            "channel_id": "1525",
+            "channel_name": "TEST13 HD",
+            "kty": "oct",
+            "kid": "YAb5C8ehUsmeFXIDLeU6qA",
+            "k": "fDlk-bCgJ-xatx-bxwU44A",
+            "hex_kid": "6006f90bc7a152c99e1572032de53aa8",
+            "hex_k": "7c3964f9b0a027ec5ab71f9bc70538e0",
+            "kid2": "qJCzzgaCXXGIFKx-s3va3w",
+            "K2": "RP8HgHTe3wMA5sRZsWnCCA",
+            "hex_kid2": "a890b3ce06825d718814ac7eb37bdadf",
+            "hex_k2": "44ff078074dedf0300e6c459b169c208",
+            "hex_pair": "6006f90bc7a152c99e1572032de53aa8:7c3964f9b0a027ec5ab71f9bc70538e0,a890b3ce06825d718814ac7eb37bdadf:44ff078074dedf0300e6c459b169c208"
         }
     ]
 }
