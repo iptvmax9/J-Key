@@ -9592,11 +9592,15 @@
             "channel_id": "656",
             "channel_name": "News 9",
             "kty": "oct",
-            "kid": "Hqbw5am8Xz6H6LzI1GlpzQ",
-            "k": "z1RinrlUpyKpr2-RcGb_jQ",
-            "hex_kid": "1ea6f0e5a9bc5f3e87e8bcc8d46969cd",
-            "hex_k": "cf54629eb954a722a9af6f917066ff8d",
-            "hex_pair": "1ea6f0e5a9bc5f3e87e8bcc8d46969cd:cf54629eb954a722a9af6f917066ff8d"
+            "kid": "DMMFix2dUJKq-q2iGUqTLw",
+            "k": "uVlxsR-fLONsGW1VipI4JA",
+            "hex_kid": "0cc3058b1d9d5092aafaada2194a932f",
+            "hex_k": "b95971b11f9f2ce36c196d558a923824",
+            "kid2": "_QhkDhwtXVaFofa-U3mMOA",
+            "K2": "UDuMBr4eqqcJ5P0egrYCCg",
+            "hex_kid2": "fd08640e1c2d5d5685a1f6be53798c38",
+            "hex_k2": "503b8c06be1eaaa709e4fd1e82b6020a",
+            "hex_pair": "0cc3058b1d9d5092aafaada2194a932f:b95971b11f9f2ce36c196d558a923824,fd08640e1c2d5d5685a1f6be53798c38:503b8c06be1eaaa709e4fd1e82b6020a"
         },
         {
             "channel_id": "655",
@@ -13001,6 +13005,20 @@
             "hex_kid2": "a890b3ce06825d718814ac7eb37bdadf",
             "hex_k2": "44ff078074dedf0300e6c459b169c208",
             "hex_pair": "6006f90bc7a152c99e1572032de53aa8:7c3964f9b0a027ec5ab71f9bc70538e0,a890b3ce06825d718814ac7eb37bdadf:44ff078074dedf0300e6c459b169c208"
+        },
+        {
+            "channel_id": "871",
+            "channel_name": "Jio Events HD",
+            "kty": "oct",
+            "kid": "QiBkHtvXX52UPTzaCLhZCw",
+            "k": "gv_486M1jw4rPDy2SDQmCQ",
+            "hex_kid": "4220641edbd75f9d943d3cda08b8590b",
+            "hex_k": "82fff8f3a3358f0e2b3c3cb648342609",
+            "kid2": "0BAAZaKSXHqIAXZ0aULaBA",
+            "K2": "iZP4PDURTSBmc__reS6yDg",
+            "hex_kid2": "d0100065a2925c7a880176746942da04",
+            "hex_k2": "8993f83c35114d206673ffeb792eb20e",
+            "hex_pair": "4220641edbd75f9d943d3cda08b8590b:82fff8f3a3358f0e2b3c3cb648342609,d0100065a2925c7a880176746942da04:8993f83c35114d206673ffeb792eb20e"
         }
     ]
 }
