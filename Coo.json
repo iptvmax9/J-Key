@@ -1516,11 +1516,15 @@
             "channel_id": "665",
             "channel_name": "HM TV",
             "kty": "oct",
-            "kid": "b7TE5QFeWuSTWUXoVQxZyw",
-            "k": "_i0ArksNcA6HIyrsWZYCbg",
-            "hex_kid": "6fb4c4e5015e5ae4935945e8550c59cb",
-            "hex_k": "fe2d00ae4b0d700e87232aec5996026e",
-            "hex_pair": "6fb4c4e5015e5ae4935945e8550c59cb:fe2d00ae4b0d700e87232aec5996026e"
+            "kid": "tqxJIhYCXJisZqPfVx8Png",
+            "k": "bG6vonEkEtXoK7Y0Vtk08A",
+            "hex_kid": "b6ac492216025c98ac66a3df571f0f9e",
+            "hex_k": "6c6eafa2712412d5e82bb63456d934f0",
+            "kid2": "b7TE5QFeWuSTWUXoVQxZyw",
+            "K2": "_i0ArksNcA6HIyrsWZYCbg",
+            "hex_kid2": "6fb4c4e5015e5ae4935945e8550c59cb",
+            "hex_k2": "fe2d00ae4b0d700e87232aec5996026e",
+            "hex_pair": "b6ac492216025c98ac66a3df571f0f9e:6c6eafa2712412d5e82bb63456d934f0,6fb4c4e5015e5ae4935945e8550c59cb:fe2d00ae4b0d700e87232aec5996026e"
         },
         {
             "channel_id": "666",
@@ -9546,11 +9550,15 @@
             "channel_id": "643",
             "channel_name": "GS TV",
             "kty": "oct",
-            "kid": "YMTpVDz8WUCQuZ7vA-vVkQ",
-            "k": "uDbVEmaEP0LZEK0guIP6PQ",
-            "hex_kid": "60c4e9543cfc594090b99eef03ebd591",
-            "hex_k": "b836d51266843f42d910ad20b883fa3d",
-            "hex_pair": "60c4e9543cfc594090b99eef03ebd591:b836d51266843f42d910ad20b883fa3d"
+            "kid": "91fDc_z2UlOU3gWs8vespA",
+            "k": "FNwsaN397Pv4orWairBFrw",
+            "hex_kid": "f757c373fcf6525394de05acf2f7aca4",
+            "hex_k": "14dc2c68ddfdecfbf8a2b59a8ab045af",
+            "kid2": "ValenDLdUimLusyG7s3JAA",
+            "K2": "DoaNiFN9u1SolIyLKxRifw",
+            "hex_kid2": "55a95e9c32dd52298bbacc86eecdc900",
+            "hex_k2": "0e868d88537dbb54a8948c8b2b14627f",
+            "hex_pair": "f757c373fcf6525394de05acf2f7aca4:14dc2c68ddfdecfbf8a2b59a8ab045af,55a95e9c32dd52298bbacc86eecdc900:0e868d88537dbb54a8948c8b2b14627f"
         },
         {
             "channel_id": "654",
